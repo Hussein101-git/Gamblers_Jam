@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bpchkuo2q57co"]
+
+[ext_resource type="Texture2D" uid="uid://bsxpvjf8auo1i" path="res://checkpoint.png" id="1_luqgl"]
+
+[sub_resource type="GDScript" id="GDScript_jjtfa"]
+script/source = "extends Area2D
+
+@onready var playerv_2: CharacterBody2D = $\"../Playerv2\"
+@onready var player: CharacterBody2D = $\"../Player\"
+var last_location
+
+func _on_body_entered(body: Node2D) -> void:
+	if(body == player or body == playerv_2): 
+		%RANK.check = $\"Respawn point\".global_position
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_013s7"]
+radius = 29.017237
+
+[node name="checkpoint" type="Area2D" unique_id=151092027]
+script = SubResource("GDScript_jjtfa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1032762425]
+shape = SubResource("CircleShape2D_013s7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1379142629]
+texture_filter = 1
+texture = ExtResource("1_luqgl")
+
+[node name="Respawn point" type="Marker2D" parent="." unique_id=321034555]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://u6rgk35rvl7p"]
+
+[ext_resource type="Texture2D" uid="uid://c5qc8igp21721" path="res://boost_orb.png" id="1_7meup"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jyenh"]
+
+[sub_resource type="GDScript" id="GDScript_512rr"]
+script/source = "extends CollisionShape2D
+
+@onready var playerv_2: CharacterBody2D = $Playerv2
+
+func _on_boost_orb_body_entered(body: Node2D) -> void:
+	if(body == playerv_2):
+		queue_free()
+"
+
+[node name="Boost_Orb" type="Area2D" unique_id=127400959]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=688955749]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_7meup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=129986640]
+shape = SubResource("CircleShape2D_jyenh")
+script = SubResource("GDScript_512rr")
+
+[connection signal="body_entered" from="." to="CollisionShape2D" method="_on_boost_orb_body_entered"]

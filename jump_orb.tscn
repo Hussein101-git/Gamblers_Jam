@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bf6jjyd3supcm"]
+
+[ext_resource type="Texture2D" uid="uid://cosq6av51t3fb" path="res://jump_diamond.png" id="1_f5j58"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jyenh"]
+radius = 16.124516
+
+[node name="Jump_Orb" type="Area2D" unique_id=2089159259]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1451782915]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_f5j58")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2118469907]
+shape = SubResource("CircleShape2D_jyenh")

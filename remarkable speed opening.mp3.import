@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dr8rlj5bbijip"
+path="res://.godot/imported/remarkable speed opening.mp3-14651265362cce98893c1e516f356d1a.mp3str"
+
+[deps]
+
+source_file="res://remarkable speed opening.mp3"
+dest_files=["res://.godot/imported/remarkable speed opening.mp3-14651265362cce98893c1e516f356d1a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

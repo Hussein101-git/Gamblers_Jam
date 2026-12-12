@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://drye30h5fqvqh"]
+
+[ext_resource type="Texture2D" uid="uid://d35s5ky66jbud" path="res://guy jump.png" id="1_2o3t6"]
+[ext_resource type="Texture2D" uid="uid://djocgslmyalf1" path="res://guy roll.png" id="2_k3w6b"]
+[ext_resource type="Texture2D" uid="uid://cy627xwb7j87q" path="res://taunt.png" id="3_k3w6b"]
+[ext_resource type="Texture2D" uid="uid://b3qawakryu6uy" path="res://walk_sprite_sheet.png" id="3_q3hsr"]
+[ext_resource type="Texture2D" uid="uid://bk5bys2sgws0f" path="res://guy ultra_jump.png" id="4_hi055"]
+[ext_resource type="AudioStream" uid="uid://c1643kgxm0smq" path="res://remarkable speed rest of the vid.mp3" id="5_2o3t6"]
+[ext_resource type="Texture2D" uid="uid://b0qyuh8c0dwdp" path="res://GUY.png" id="5_hi055"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2xo3c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2o3t6")
+}],
+"loop": 1,
+"name": &"Jump_Fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_k3w6b")
+}],
+"loop": 1,
+"name": &"Rolling",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_k3w6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k3w6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k3w6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k3w6b")
+}],
+"loop": 1,
+"name": &"Taunt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_hi055")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_2o3t6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hi055")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_2o3t6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hi055")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_2o3t6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hi055")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_2o3t6")
+}],
+"loop": 1,
+"name": &"UltraJump",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_q3hsr")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_hi055")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ec1sv"]
+radius = 7.0
+height = 18.0
+
+[sub_resource type="GDScript" id="GDScript_nq4ru"]
+script/source = "extends Camera2D
+func _ready() -> void:
+	make_current()
+"
+
+[node name="Playerv2" type="CharacterBody2D" unique_id=1200558119]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1388309433]
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.34765625, 0.34765625)
+sprite_frames = SubResource("SpriteFrames_2xo3c")
+animation = &"Taunt"
+offset = Vector2(0, 0.6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=184315485]
+shape = SubResource("CapsuleShape2D_ec1sv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=55928013]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+script = SubResource("GDScript_nq4ru")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1174112911]
+stream = ExtResource("5_2o3t6")
+autoplay = true
+parameters/looping = true
+
+[node name="Cyote Timer" type="Timer" parent="." unique_id=1247419660]
+wait_time = 0.12
+one_shot = true

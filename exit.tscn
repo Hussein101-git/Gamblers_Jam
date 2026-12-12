@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dw3us3s8qxpyf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k5xf7"]
+size = Vector2(54, 90)
+
+[sub_resource type="GDScript" id="GDScript_24kvk"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	pass
+
+@onready var ending_label: Label = $\"../Ending_Label\"
+
+func _on_exit_body_entered(body: Node2D) -> void:
+	if(body == $\"../../Playerv2\"):
+		$\"../EndingSfx\".play()
+		$\"../Camera2D\".make_current()
+		$\"../Ending_Timer\".start()
+		$\"../../CanvasLayer\".queue_free()
+		ending_label.text = (\"LEVEL CLEAR\")
+		
+
+func _on_ending_timer_timeout() -> void:
+	$\"../../TextureRect/Camera2D\".make_current()
+"
+
+[node name="EXIT" type="Area2D" unique_id=709109290]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=932712155]
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1034945984]
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_k5xf7")
+script = SubResource("GDScript_24kvk")

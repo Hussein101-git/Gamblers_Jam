@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://yc4p3fi6q7qp"
+path="res://.godot/imported/remarkable speed ending.mp3-473bb2707dc0ab1e81b69cb5530414ed.mp3str"
+
+[deps]
+
+source_file="res://remarkable speed ending.mp3"
+dest_files=["res://.godot/imported/remarkable speed ending.mp3-473bb2707dc0ab1e81b69cb5530414ed.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
