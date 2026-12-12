@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dgskpq0nbdljg"]
+
+[ext_resource type="Texture2D" uid="uid://cxq1yxlq4ga0g" path="res://rail.png" id="1_yjt17"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta1gi"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyenh"]
+size = Vector2(12, 3)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=223696912]
+scale = Vector2(1.4, 2)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1011009814]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2018929678]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_ta1gi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=267956132]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_jyenh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1563433858]
+texture_filter = 1
+texture = ExtResource("1_yjt17")

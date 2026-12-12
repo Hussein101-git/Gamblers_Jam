@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bcm3qnfes5124"]
+
+[ext_resource type="Texture2D" uid="uid://gkyhtqwnnus8" path="res://SPIKE.png" id="1_8ryga"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7k7bx"]
+radius = 1.0267353
+height = 4.0534706
+
+[sub_resource type="GDScript" id="GDScript_cxsmd"]
+script/source = "extends CollisionShape2D
+
+var x = 0
+var y = 0
+
+
+func _on_spike_body_entered(body: Node2D) -> void:
+	if(body == $\"../../../Playerv2\" or body == $\"../../../Player\"):
+		kill_player ()
+
+func kill_player():
+	$\"../../../Playerv2\".position = 0
+	$\"../../../Player\".position = 0
+"
+
+[node name="Spike" type="Area2D" unique_id=50146300]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=406163974]
+position = Vector2(-0.026735306, 1.9732647)
+shape = SubResource("CapsuleShape2D_7k7bx")
+script = SubResource("GDScript_cxsmd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=904080401]
+position = Vector2(0, 2)
+scale = Vector2(0.06249997, 0.058593735)
+texture = ExtResource("1_8ryga")
+
+[connection signal="body_entered" from="." to="CollisionShape2D" method="_on_spike_body_entered"]
